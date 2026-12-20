@@ -1,0 +1,10 @@
+id,request,difficulty,category,color,material,fit,pattern,details,must
+coat_01,black coat,easy,coat,black,,,,,category;color
+coat_02,oversized camel wool coat,medium,coat,camel,wool,oversized,,,category;color;material;fit
+coat_03,oversized camel wool coat with large horn buttons and wide lapels,hard,coat,camel,wool,oversized,,large horn buttons;wide lapels,category;color;fit;details
+dress_01,red dress,easy,dress,red,,,,,category;color
+dress_02,flowy white linen midi dress,medium,dress,white,linen,flowy midi,,,category;color;material;fit
+dress_03,navy silk slip dress with white polka dots and thin straps,hard,dress,navy,silk,slip,white polka dots,thin straps,category;color;pattern;details
+bag_01,green handbag,easy,handbag,green,,,,,category;color
+bag_02,small brown leather crossbody bag,medium,crossbody bag,brown,leather,small,,,category;color;material
+bag_03,quilted black leather shoulder bag with gold chain strap,hard,shoulder bag,black,leather,,quilted,gold chain strap,category;color;pattern;details

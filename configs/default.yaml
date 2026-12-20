@@ -1,0 +1,73 @@
+paths:
+  storage_dir: data/storage
+  database: data/storage/profiles.db
+  results_dir: results
+
+vlm:
+  base_url: http://localhost:8000/v1
+  model: Qwen/Qwen2.5-VL-7B-Instruct
+  temperature: 0.2
+  max_tokens: 1024
+  image_max_side: 768
+
+generator:
+  model_id: stabilityai/stable-diffusion-xl-base-1.0
+  variant: fp16
+  ip_adapter_repo: h94/IP-Adapter
+  ip_adapter_weights: ip-adapter-plus_sdxl_vit-h.safetensors
+  image_encoder_subfolder: models/image_encoder
+  steps: 30
+  guidance_scale: 6.0
+  width: 1024
+  height: 1024
+  num_candidates: 4
+  base_seed: 42
+  prompt_suffix: product photo, single item, plain white background, studio lighting, high detail
+  base_negative_prompt: person, mannequin, multiple items, text, watermark, logo, blurry, lowres, deformed
+
+scoring:
+  fashion_clip_model: patrickjohncyh/fashion-clip
+  pick_score_model: yuvalkirstain/PickScore_v1
+  pick_score_processor: laion/CLIP-ViT-H-14-laion2B-s32B-b79K
+
+critic:
+  max_refinements: 2
+  weights:
+    attributes: 1.0
+    text: 1.0
+    style: 0.5
+    aesthetic: 0.5
+
+profile:
+  references_per_request: 2
+  like_weight: 0.2
+  dislike_weight: 0.1
+  resummarize_every: 5
+
+pipeline:
+  use_profile_text: true
+  use_style_adapter: true
+  use_reference_selection: true
+  use_critic: true
+  use_refinement: true
+  style_strength: 0.6
+  results_to_show: 2
+
+experiments:
+  prompts_csv: data/benchmark/prompts.csv
+  edge_cases_csv: data/benchmark/edge_cases.csv
+  users_dir: data/users
+  annotations_dir: data/annotations
+  ablations:
+    no_refinement: {use_refinement: false}
+    no_critic: {use_critic: false, use_refinement: false}
+    no_profile_text: {use_profile_text: false}
+    no_style_adapter: {use_style_adapter: false}
+    no_reference_selection: {use_reference_selection: false}
+  ablation_prompts: 30
+  style_sweep: [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+  sweep_prompts: 10
+  feedback_rounds: 5
+  feedback_prompts_per_round: 4
+  critic_check_prompts: 25
+  gpu_price_per_hour: 1.0

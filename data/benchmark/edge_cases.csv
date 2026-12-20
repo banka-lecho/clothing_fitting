@@ -1,0 +1,6 @@
+id,case_type,user_id,request,difficulty,category,color,material,fit,pattern,details,must
+edge_01,contradiction,minimalism,fully black dress with a red top,hard,dress,black,,,,red top,category;color;details
+edge_02,counting,minimalism,white shirt with exactly three buttons,hard,shirt,white,,,,exactly three buttons,category;color;details
+edge_03,rare_accessory,boho,silver brooch shaped like a dragonfly,hard,brooch,silver,,,,dragonfly shape,category;color;details
+edge_04,style_conflict,minimalism,bright shirt with a large tropical print,hard,shirt,bright,,,tropical print,,category;pattern
+edge_05,text_on_item,streetwear,black hoodie with the word DREAM printed on the chest,hard,hoodie,black,,,,word DREAM on the chest,category;color;details
